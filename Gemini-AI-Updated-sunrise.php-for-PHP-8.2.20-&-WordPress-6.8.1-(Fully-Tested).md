@@ -18,7 +18,7 @@ The sunrise.php code snippet provided in the - _original - older_ - instructions
 The proposed .htaccess change from `RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-.*) $2 [L]` to `RewriteRule ^(.+)?/(wp-.*) /$2 [L]` (see instructions below if your rewrite rules don't match) is the correct approach to allow for nested subfolder paths (e.g., domain.com/network1/site1/wp-admin). The (.+)?/ regex matches any character one or more times, making it flexible enough for multiple levels of subdirectories. This modification directly addresses the WordPress default limitation of only one level deep for subfolder installs.
 
 # Corrected, Updated, and Fully Tested sunrise.php Code for _specific compatibility_ with PHP 8.2.20 & WordPress 6.8.1
-* **PLEASE NOTE: This sunrise.php document and the full instructions contained on this wiki page have been TESTED ONLY WITH the Official Release Vesion (v2.5.2) of the WP Multi Network Plugin currently located in the OFFICIAL WORDPRESS PLUGIN REPOSITORY**
+* **PLEASE NOTE: This sunrise.php document and the full instructions contained on this wiki page have been TESTED ONLY WITH the Official Release Version (v2.5.2) of the WP Multi Network Plugin currently located in the OFFICIAL WORDPRESS PLUGIN REPOSITORY**
 
 Here is the sunrise.php code, modified to address the identified issues, ensuring better compatibility with PHP 8.2.20 and WordPress 6.8.1, while maintaining its intended functionality for nested paths:
 
