@@ -211,12 +211,15 @@ define( 'COOKIE_DOMAIN',      'yourrootdomain.com'        ); // Change this to y
 define( 'ADMIN_COOKIE_PATH',  '/' );
 define( 'COOKIEPATH',         '/' );
 define( 'SITECOOKIEPATH',     '/' );
-define( 'TEST_COOKIE',        'thing_test_cookie' );
-define( 'AUTH_COOKIE',        'thing_'          . COOKIEHASH );
-define( 'USER_COOKIE',        'thing_user_'     . COOKIEHASH );
-define( 'PASS_COOKIE',        'thing_pass_'     . COOKIEHASH );
-define( 'SECURE_AUTH_COOKIE', 'thing_sec_'      . COOKIEHASH );
-define( 'LOGGED_IN_COOKIE',   'thing_logged_in' . COOKIEHASH );
+define( 'TEST_COOKIE',        'thing_test_cookie' ); // change "thing" to a tring unique to your WP project, for example: 'my_wp_project_test_cookie'
+define( 'AUTH_COOKIE',        'thing_'          . COOKIEHASH ); // change "thing" to a string unique to your WP project, for example: 'my_wp_project_'
+define( 'USER_COOKIE',        'thing_user_'     . COOKIEHASH ); // change "thing" to a string unique to your WP project, for example: 'my_wp_project_user_'
+define( 'PASS_COOKIE',        'thing_pass_'     . COOKIEHASH ); // change "thing" to a string unique to your WP project, for example: 'my_wp_project_pass_'
+define( 'SECURE_AUTH_COOKIE', 'thing_sec_'      . COOKIEHASH ); // change "thing" to a string unique to your WP project, for example: 'my_wp_project_sec_'
+define( 'LOGGED_IN_COOKIE',   'thing_logged_in' . COOKIEHASH ); // change "thing" to a string unique to your WP project, for example: 'my_wp_project_logged_in'
+// Note on cookie prefixes: These are prefixes for your WordPress cookies. While they can technically be anything, 
+// it's a good practice to make them unique to your specific WordPress installation. This helps avoid potential conflicts if you have 
+// multiple WordPress installations on the same server that might otherwise try to use the same default cookie names.
 
 // Activate the sunrise drop-in script. This line MUST be above
 // the "That's all, stop editing!" line in wp-config.php.
