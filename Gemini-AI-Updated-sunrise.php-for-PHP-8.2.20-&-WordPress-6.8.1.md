@@ -169,7 +169,7 @@ if ( defined( 'DOMAIN_CURRENT_SITE' ) && defined( 'PATH_CURRENT_SITE' ) ) {
 }
 ```
 # Setup and Installation Guidance:
-To properly set up your 3-network architecture with nested folder paths and plugin isolation, follow these steps:
+To properly set up your multi-network architecture with nested folder paths and plugin isolation, follow these steps:
 
 ## 1. WordPress Multisite Configuration:
 * Ensure your WordPress installation is already set up as a Multisite. The WP Multi-Network plugin requires an existing Multisite setup.
