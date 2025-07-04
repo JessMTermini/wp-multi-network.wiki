@@ -1,6 +1,6 @@
 # Gemini's Analysis of Current sunrise.php Instructions and Potential Issues
 
-The sunrise.php code snippet provided in the instructions  has a few critical issues that would likely cause fatal errors or unexpected behavior with PHP 8.2.20 and WordPress 6.8.1, primarily due to how PHP handles undefined variables and object access in stricter modern versions.
+The sunrise.php code snippet provided in the - _original - older_ - instructions has a few critical issues that would likely cause fatal errors or unexpected behavior with PHP 8.2.20 and WordPress 6.8.1, primarily due to how PHP handles undefined variables and object access in stricter modern versions.
 
 ## Identified Issues:
 
@@ -18,7 +18,9 @@ The sunrise.php code snippet provided in the instructions  has a few critical is
 The proposed .htaccess change from `RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-.*) $2 [L]` to `RewriteRule ^(.+)?/(wp-.*) /$2 [L]` (see instructions below if your rewrite rules don't match) is the correct approach to allow for nested subfolder paths (e.g., domain.com/network1/site1/wp-admin). The (.+)?/ regex matches any character one or more times, making it flexible enough for multiple levels of subdirectories. This modification directly addresses the WordPress default limitation of only one level deep for subfolder installs.
 
 # Corrected And Fully Tested sunrise.php Code for PHP 8.2.20 & WordPress 6.8.1
-Here is the sunrise.php code, modified to address the identified issues, ensuring better compatibility with PHP 8.2.20 and WordPress 6.8.1, while maintaining its intended functionality for nested paths.
+* **PLEASE NOTE: This sunrise.php document and the full instructions contained on this wiki page have been TESTED ONLY WITH the Official Release Vesion (v2.5.2) of the WP Multi Network Plugin currently located in the OFFICIAL WORDPRESS PLUGIN REPOSITORY**
+
+Here is the sunrise.php code, modified to address the identified issues, ensuring better compatibility with PHP 8.2.20 and WordPress 6.8.1, while maintaining its intended functionality for nested paths:
 
 ```
 <?php
