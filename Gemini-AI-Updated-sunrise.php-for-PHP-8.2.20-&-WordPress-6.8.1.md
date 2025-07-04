@@ -177,20 +177,25 @@ To properly set up your multi-network architecture with nested folder paths and 
 Add or verify the following constants in your wp-config.php file. These are recommended by the WP Multi-Network plugin for maximum compatibility:
 ```
 // Multisite Configuration (essential for Multi-Network)
+/* Multisite */
+define( 'WP_ALLOW_MULTISITE', true );
 define( 'MULTISITE',           true                  );
 define( 'SUBDOMAIN_INSTALL',   false                 ); // Important for subfolder paths
-define( 'PATH_CURRENT_SITE',   '/'                   );
 // Comment out DOMAIN_CURRENT_SITE as per plugin instructions for flexibility.
-// define( 'DOMAIN_CURRENT_SITE', $_SERVER['HTTP_HOST'] );
+//define( 'DOMAIN_CURRENT_SITE', 'yourrootdomain.com' ); // Should be commented out for multi-network plugin with or without sunrise.php usage
+define( 'PATH_CURRENT_SITE',   '/'                   );
+define( 'DOMAIN_CURRENT_SITE', $_SERVER['HTTP_HOST'] ); // Required with or without sunrise.php usage
+//define( 'SITE_ID_CURRENT_SITE', 1 ); // Should be commented out for multi-network plugin with or without sunrise.php usage
+//define( 'BLOG_ID_CURRENT_SITE', 1 ); // Should be commented out for multi-network plugin with or without sunrise.php usage
+
+// WP_HOME and WP_SITEURL required for flexibility with multi-network setup even when not using sunrise.php
+define( 'WP_HOME', 'https://' . $_SERVER['HTTP_HOST'] ); 
+define( 'WP_SITEURL', 'https://' . $_SERVER['HTTP_HOST'] );
 
 // Optional: Funnel no-site-found requests.
 // Uncomment and change to a URL (e.g., '/404/') to redirect requests
 // that don't match any network or site.
 // define( 'NOBLOGREDIRECT', '/404/' );
-
-// WP_HOME and WP_SITEURL for flexibility with multi-network setup.
-define( 'WP_HOME',    'https://' . $_SERVER['HTTP_HOST'] );
-define( 'WP_SITEURL', 'https://' . $_SERVER['HTTP_HOST'] );
 
 // Cookie configuration for cross-network functionality.
 // Replace 'yourrootdomain.com' with your actual root domain.
