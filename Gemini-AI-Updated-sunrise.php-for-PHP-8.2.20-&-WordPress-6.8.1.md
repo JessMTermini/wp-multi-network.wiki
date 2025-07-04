@@ -178,15 +178,22 @@ Add or verify the following constants in your wp-config.php file. These are reco
 ```
 // Multisite Configuration (essential for Multi-Network)
 /* Multisite */
-define( 'WP_ALLOW_MULTISITE', true );
+define( 'WP_ALLOW_MULTISITE', true ); // Can be removed after multi-site has been already configured. 
 define( 'MULTISITE',           true                  );
 define( 'SUBDOMAIN_INSTALL',   false                 ); // Important for subfolder paths
+
 // Comment out DOMAIN_CURRENT_SITE as per plugin instructions for flexibility.
 //define( 'DOMAIN_CURRENT_SITE', 'yourrootdomain.com' ); // Should be commented out for multi-network plugin with or without sunrise.php usage
+
+// The following are required for wp-multi-network plugin, with or without sunrise.php usage
 define( 'PATH_CURRENT_SITE',   '/'                   );
 define( 'DOMAIN_CURRENT_SITE', $_SERVER['HTTP_HOST'] ); // Required with or without sunrise.php usage
-//define( 'SITE_ID_CURRENT_SITE', 1 ); // Should be commented out for multi-network plugin with or without sunrise.php usage
-//define( 'BLOG_ID_CURRENT_SITE', 1 ); // Should be commented out for multi-network plugin with or without sunrise.php usage
+
+// SITE_ID_CURRENT_SITE and BLOG_ID_CURRENT_SITE are dynamically determined by WP Multi-Network and sunrise.php. and so
+// they should be commented out for multi-network plugin with or without sunrise.php usage, as 
+// hardcoding these can interfere with dynamic network switching.
+//define( 'SITE_ID_CURRENT_SITE', 1 ); 
+//define( 'BLOG_ID_CURRENT_SITE', 1 ); 
 
 // WP_HOME and WP_SITEURL required for flexibility with multi-network setup even when not using sunrise.php
 define( 'WP_HOME', 'https://' . $_SERVER['HTTP_HOST'] ); 
