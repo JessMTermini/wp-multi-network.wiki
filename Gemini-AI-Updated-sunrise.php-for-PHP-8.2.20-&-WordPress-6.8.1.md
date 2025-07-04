@@ -15,7 +15,7 @@ The sunrise.php code snippet provided in the instructions  has a few critical is
 * **== null vs. is_null():** While == null works in PHP, is_null() is generally preferred for explicit checks for null values for clarity and robustness, especially when dealing with cache results (wp_cache_get returns false on a cache miss, not null).
 
 ## .htaccess Modifications:
-The proposed .htaccess change from RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-.*) $2 [L] to RewriteRule ^(.+)?/(wp-.*) /$2 [L]  is the correct approach to allow for nested subfolder paths (e.g., domain.com/network1/site1/wp-admin). The (.+)?/ regex matches any character one or more times, making it flexible enough for multiple levels of subdirectories. This modification directly addresses the WordPress default limitation of only one level deep for subfolder installs.
+The proposed .htaccess change from `RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-.*) $2 [L]` to `RewriteRule ^(.+)?/(wp-.*) /$2 [L]` (see instructions below if your rewrite rules don't match) is the correct approach to allow for nested subfolder paths (e.g., domain.com/network1/site1/wp-admin). The (.+)?/ regex matches any character one or more times, making it flexible enough for multiple levels of subdirectories. This modification directly addresses the WordPress default limitation of only one level deep for subfolder installs.
 
 # Corrected sunrise.php Code for PHP 8.2.20 & WordPress 6.8.1
 Here is the sunrise.php code, modified to address the identified issues, ensuring better compatibility with PHP 8.2.20 and WordPress 6.8.1, while maintaining its intended functionality for nested paths.
@@ -178,7 +178,7 @@ Add or verify the following constants in your wp-config.php file. These are reco
 ```
 // Multisite Configuration (essential for Multi-Network)
 /* Multisite */
-define( 'WP_ALLOW_MULTISITE', true ); // Can be removed after multi-site has been already configured. 
+define( 'WP_ALLOW_MULTISITE', true ); // This line can be removed after multi-site has been already configured
 define( 'MULTISITE',           true                  );
 define( 'SUBDOMAIN_INSTALL',   false                 ); // Important for subfolder paths
 
@@ -232,9 +232,9 @@ define('SUNRISE', TRUE); // Use TRUE (boolean) as recommended.
 
 ## 3. Modify .htaccess:
 * Open your WordPress .htaccess file.
-* Locate the line: `RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-.*) $2 [L]` and Replace this line with: `RewriteRule ^(.+)?/(wp-.*) /$2 [L]`
-
-This modification allows WordPress to correctly handle requests for deeply nested subfolder paths, which is essential for your multi-network setup with sites like domain.com/services/site1.
+* Locate the line that handles wp- directories. In your case, this is likely: 
+`RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-.*) $2 [L]` or `RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-(content|admin|includes).*) $2 [L]` and Replace this line with: `RewriteRule ^(.+)?/(wp-.*) /$2 [L]`
+* This modification allows WordPress to correctly handle requests for deeply nested subfolder paths, which is essential for your multi-network setup with sites like domain.com/services/site1.
 
 ## 4. Activate WP Multi-Network Plugin:
 * If you haven't already, install the WP Multi-Network plugin.
